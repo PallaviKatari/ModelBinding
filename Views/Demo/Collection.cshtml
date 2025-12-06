@@ -1,0 +1,40 @@
+﻿@model OrderListDto
+
+@if (TempData["Toast"] != null)
+{
+    <div class="alert alert-success">@TempData["Toast"]</div>
+}
+
+<form asp-action="Collection" method="post">
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (int i = 0; i < Model.Orders.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <input asp-for="Orders[@i].Product" class="form-control" />
+                        <span asp-validation-for="Orders[@i].Product" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="Orders[@i].Quantity" class="form-control" />
+                        <span asp-validation-for="Orders[@i].Quantity" class="text-danger"></span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button class="btn btn-primary">Submit</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

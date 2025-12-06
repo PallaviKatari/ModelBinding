@@ -1,0 +1,26 @@
+﻿@model BasicDto
+
+@if (TempData["Toast"] != null)
+{
+    <div class="alert alert-success">@TempData["Toast"]</div>
+}
+
+<form asp-action="Basic" method="post">
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Age"></label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-primary mt-2">Submit</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
